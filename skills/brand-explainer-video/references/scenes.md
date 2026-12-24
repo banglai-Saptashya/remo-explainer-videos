@@ -11,7 +11,7 @@
 
 The large margins at 9:16 keep text clear of the buttons that apps draw over a video. At 16:9, put things side by side, not stacked.
 
-Captions: 40 px in a pill with a hairline border, 940 px wide at most, balanced over two lines. Let one caption leave before the next arrives, or they overlap for a moment. Text no smaller than 22 px, body 26 to 36, big numbers 84 to 150.
+Captions: 40 px in a pill with a hairline border, 940 px wide at most, balanced over two lines. When a caption has two sentences, break between them. Let one caption leave before the next arrives, or they overlap for a moment. Text no smaller than 22 px, body 26 to 36, big numbers 84 to 150. Check that the longest value of a counting number still clears the card padding.
 
 ## Animation approach
 Frames are filmed one at a time, so the page needs one function that sets every style from the time in seconds. No CSS transitions or animations, timers, or random values: they give different results from frame to frame.
