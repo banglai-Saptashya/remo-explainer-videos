@@ -1,5 +1,7 @@
 # Remo Explainer Videos
 
+Created by Remo (Saptashya) Saha.
+
 Give Claude a problem, a case study or a link, and get back a finished animated explainer of about 45 seconds in your own brand. It shows who the problem hurts, why it happens, how it gets fixed and what changes in numbers, then ends with a Follow button.
 
 ## Try it
