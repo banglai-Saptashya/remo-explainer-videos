@@ -19,17 +19,19 @@ Figures that you didn't supply are labelled "Illustrative figures" on screen for
 
 ## How it works
 
-Claude writes the script and draws each scene as a web page. The included Python scripts photograph that page frame by frame with Chromium and join the frames with FFmpeg. Music and sound effects are calculated from sine waves and filtered noise.
+This plugin is written instructions only. It contains no scripts or programs. Following the instructions, Claude writes the script for your video, draws each scene as a web page, and writes the small program that photographs the page frame by frame and joins the frames into a video. Music and sound effects are calculated from sine waves and filtered noise.
 
-The plugin contains no AI image, video, voice or music model, and calls none. It never makes a synthetic voice.
+The plugin does not use any AI image, video, voice or music model. It never makes a synthetic voice.
+
+Because Claude writes the code fresh each time, two videos on the same topic won't look identical.
 
 ## What it needs
 
-Python 3.10 or later with `numpy`, `scipy`, `pillow` and `playwright`, plus FFmpeg and Chromium or Chrome. If something is missing, Claude tells you and asks before installing it from its usual source (PyPI or Playwright). The Inter font is used when it is installed. Otherwise the video uses Helvetica or Arial.
+Claude needs to be able to run code, with Python 3.10 or later, NumPy, SciPy, Pillow and [Playwright](https://playwright.dev/python/docs/intro), plus [FFmpeg](https://ffmpeg.org/download.html) and Chromium or Chrome. If something is missing, Claude tells you and asks before installing it. The Inter font is used when it is installed. Otherwise the video uses Helvetica or Arial.
 
 ## Privacy
 
-The scripts run where Claude runs, make no network requests, and send nothing to the plugin author or anyone else. The page is filmed with networking switched off. Claude opens a web page only when you give it a link, or to check a claim. Your logo, recording and script stay in the project folder until you delete them.
+The work happens where Claude runs. The plugin sends nothing to its author or anyone else. Claude opens a web page only when you give it a link, or to check a claim. Your logo, recording and script stay in the project folder until you delete them.
 
 ## Support
 

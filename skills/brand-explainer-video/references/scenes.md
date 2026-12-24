@@ -1,41 +1,39 @@
 # Drawing scenes
 
 ## Space
-| Format | Scene box, px | Notes |
+| | 9:16 (1080 x 1920) | 16:9 (1920 x 1080) |
 | - | - | - |
-| 9:16 | 940 x 1050 | Captions sit below it. Fill most of the height. |
-| 16:9 | 1680 x 690 | Put things side by side, not stacked. |
+| Side margin | 70 | 120 |
+| Logo and topic tag, from top | 200 | 68 |
+| Scene area | 290 to 1340 | 170 to 860 |
+| Captions, from bottom | 400 | 64 |
+| "Illustrative figures" chip | Centred just under the captions | Centred in the top bar |
 
-Position inside `.scene` with `class="abs"` and px values. Text no smaller than 22 px, body 26 to 36, big numbers 84 to 150.
+The large margins at 9:16 keep text clear of the buttons that apps draw over a video. At 16:9, put things side by side, not stacked.
 
-Ready classes: `card`, `label` (small capitals), `hero` (big thin number or line), `body`, `muted`, `num`, and `chip` with `good`, `bad`, `note` or `accent`. Prefix your own ids and CSS by scene, so that scenes don't clash.
+Captions: 40 px in a pill with a hairline border, 940 px wide at most, balanced over two lines. Let one caption leave before the next arrives, or they overlap for a moment. Text no smaller than 22 px, body 26 to 36, big numbers 84 to 150.
 
-## Helpers
-Every style must come from `t`, because frames are rendered out of order. No CSS transitions, animations, timers or `Math.random()`.
+## Animation approach
+Frames are filmed one at a time, so the page needs one function that sets every style from the time in seconds. No CSS transitions or animations, timers, or random values: they give different results from frame to frame.
 
-| Call | Does |
-| - | - |
-| `cs('hook', 1)`, `ce('hook', 1)` | Start and end second of line 1 (lines count from 0) |
-| `A('#id', time, {dy, dx, s, d, ease, tout, snd})` | Reveal: slide from dx/dy, scale from s, over d seconds, leave at tout |
-| `pop('#id', time, {p})` | Small bounce with a pop at pitch p (330 to 1100) |
-| `count('#id', time, from, to, {d, pre, post, dec, ease})` | Count a number |
-| `grow('#id', time, {axis, a, b, d})` | Grow a bar from fraction a to b. Set `transform-origin` in CSS. |
-| `draw('#path', time, d)` | Draw an SVG path |
-| `UP.push(t => ...)` | Anything else, each frame |
-| `P(t, start, d, ease)`, `pulse(t)` | Progress 0 to 1, slow pulse. Eases: `E.out`, `E.inOut`, `E.back`, `E.lin` |
-| `sfx(time, type)` | Sound only |
+Write a few small helpers and build every scene from them: progress, reveal, pop, count, bar growth, line drawing. Progress is the base of all of them:
 
-`A`, `pop` and `grow` each write the element's `transform`, so use one per element and put a second movement on a wrapper or child.
+```js
+const clamp = x => Math.min(1, Math.max(0, x));
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const progress = (t, start, length) => easeOut(clamp((t - start) / length));
+```
 
-Sounds for `snd`: whoosh, pop, tick, click, swipe, thud, error, ding, chime, count, rise. `snd: null` silences a helper. Use a few per scene, on the moments that matter.
+Have each helper also note its sound and time in a list, so that sound and picture can't drift apart. Give an element one helper for its position and put a second movement on a wrapper, because both would write the same transform.
 
 ## Motion
-- Entrances last 0.45 to 0.7 s and slide 24 to 40 px. Visuals land 0.1 to 0.3 s after the words.
+- Entrances last 0.45 to 0.7 s, slide 24 to 40 px or scale from 0.85, and ease out. Pops overshoot slightly.
+- Visuals land 0.1 to 0.3 s after the words that name them. Reveal a number on its own line, not before.
+- Scene change: a 0.5 s crossfade with a 26 px drift and up to 4 px of blur, starting 0.3 s before the scene's first line.
 - Keep something alive if a scene holds for more than two seconds: a flowing dash, a pulse, a count.
-- Reveal a number on its own line, not before.
 
 ## Scene ideas
-- **Real place**: a flat SVG of the plant, shop, office or warehouse, with one thing moving and a chip naming the risk.
+- **Real place**: a flat drawing of the plant, shop, office or warehouse, with one thing moving and a chip naming the risk.
 - **Reaction card**: role, one-line reaction, status chip. A role such as "Finance", not a named person with an invented quote.
 - **Mismatch**: what one team sends beside what the other needs.
 - **Request and stamp**: a request card and a "Declined" or "Approved" stamp with a thud.
@@ -43,3 +41,17 @@ Sounds for `snd`: whoosh, pop, tick, click, swipe, thud, error, ding, chime, cou
 - **Waterfall or bars**: gross, reduction, what is left, with a counted headline number.
 - **System diagram**: sources with line icons, dashed curves flowing into a centre card, then the output.
 - **Before and after**: the old card leaves, the new one lands, the status chip flips.
+
+## A worked example
+A fictional returns desk, 46 seconds, 14 lines:
+1. **Hook**: parcels drop into a pile while a counter runs to 440. Then a customer card slides in: "Where is my refund?", with a red "Day 11" chip.
+2. **Why**: "3 quick checks" as the headline. Below it, eleven day cells fill one by one, and only three carry a check. The waiting is visible without being explained.
+3. **Method**: three pills light up as a line scans a parcel, two questions get answered, and three shelves appear.
+4. **How it works**: one card, "One scan", feeds the three shelves, and the refund goes out below.
+5. **Result**: 11 days shrinks to 2, 440 items to 80, then €17,280 of stock freed up, large and in the accent colour.
+6. **End card**.
+
+The figures agree with each other: 40 returns a day, €48 an item, 360 fewer items waiting.
+
+## End card
+Everything else fades. Centred: logo, the closing line at about 92 px in weight 100 with the topic in the accent colour, an underline that grows, and a Follow button. A cursor glides in and taps it, a ring spreads, and the button changes to "✓ Following".

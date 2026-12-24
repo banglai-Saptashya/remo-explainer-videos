@@ -1,7 +1,7 @@
 {
   "name": "remo-explainer-videos",
   "displayName": "Remo Explainer Videos",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Turn a problem, case study or web page into a 45-second animated explainer in your own brand, with captions, music and your own recorded voice if you want one.",
   "author": { "name": "GlobalNodes" },
   "license": "MIT",
